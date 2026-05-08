@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rank Catalyst – Crack NEET & BAMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --gold: #F5A623;
+    --deep: #0A0A14;
+    --navy: #0D1B3E;
+    --emerald: #1A6B4A;
+    --light: #F7F3EE;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --white: #ffffff;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,107,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(10,10,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--saffron);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-cta {
+    background: var(--saffron); color: white;
+    border: none; padding: 10px 24px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.9rem; cursor: pointer; transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { background: #e55a00; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(255,107,0,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 20% 70%, rgba(26,107,74,0.1) 0%, transparent 60%),
+                linear-gradient(180deg, #0A0A14 0%, #0D1228 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--saffron) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--saffron) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; max-width: 900px; text-align: center;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,107,0,0.12); border: 1px solid rgba(255,107,0,0.3);
+    color: var(--gold); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900; line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--saffron); }
+  .hero h1 .gold { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(255,255,255,0.65);
+    max-width: 580px; margin: 0 auto 40px; line-height: 1.7;
+  }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--saffron); color: white;
+    padding: 14px 32px; border-radius: 8px; font-weight: 600;
+    font-size: 1rem; border: none; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #e55a00; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,0,0.35); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 14px 32px; border-radius: 8px; font-weight: 600;
+    font-size: 1rem; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center; margin-top: 64px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+    color: var(--saffron); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--saffron); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-sub { color: rgba(255,255,255,0.55); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+  /* ─── FEATURES ─── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 32px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .feature-card:hover { border-color: rgba(255,107,0,0.2); transform: translateY(-4px); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon { font-size: 2rem; margin-bottom: 16px; }
+  .feature-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; }
+  .feature-desc { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.6; }
+
+  /* ─── WINGS TOGGLE ─── */
+  .wings-section { text-align: center; }
+  .wings-toggle {
+    display: inline-flex; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 6px; margin: 40px auto 48px; gap: 4px;
+  }
+  .wing-btn {
+    padding: 12px 32px; border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.95rem; cursor: pointer; transition: all 0.25s;
+    color: rgba(255,255,255,0.5); background: transparent;
+  }
+  .wing-btn.active-neet { background: var(--saffron); color: white; }
+  .wing-btn.active-bams { background: var(--emerald); color: white; }
+  .wings-content { display: none; }
+  .wings-content.active { display: block; animation: fadeUp 0.4s ease; }
+
+  .subjects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; max-width: 900px; margin: 0 auto;
+  }
+  .subject-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 20px 16px; text-align: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .subject-pill:hover { border-color: var(--saffron); background: rgba(255,107,0,0.08); }
+  .subject-pill .s-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .subject-pill .s-name { font-weight: 600; font-size: 0.95rem; }
+  .subject-pill .s-ch { color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-top: 4px; }
+
+  /* ─── AI AGENT ─── */
+  .agent-section {
+    padding: 0; max-width: 100%;
+    background: linear-gradient(180deg, var(--deep) 0%, #0D1228 100%);
+    border-top: 1px solid rgba(255,107,0,0.1);
+    border-bottom: 1px solid rgba(255,107,0,0.1);
+  }
+  .agent-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 100px 40px;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start;
+  }
+  .agent-info { position: sticky; top: 120px; }
+  .agent-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; margin-bottom: 32px; }
+  .chip {
+    background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.2);
+    color: var(--gold); font-size: 0.78rem; font-weight: 500;
+    padding: 5px 12px; border-radius: 100px;
+  }
+  .chip.green {
+    background: rgba(26,107,74,0.15); border-color: rgba(26,107,74,0.3); color: #5dd4a4;
+  }
+
+  /* ─── CHAT WIDGET ─── */
+  .chat-widget {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; height: 640px;
+  }
+  .chat-header {
+    background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(245,166,35,0.1));
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .chat-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .chat-agent-name { font-weight: 700; font-size: 1rem; }
+  .chat-agent-sub { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .chat-online {
+    width: 8px; height: 8px; background: #22c55e; border-radius: 50%;
+    margin-left: auto; box-shadow: 0 0 6px #22c55e;
+  }
+
+  /* Wing selector inside chat */
+  .chat-wing-sel {
+    display: flex; gap: 8px; padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(0,0,0,0.2);
+  }
+  .cwing-btn {
+    flex: 1; padding: 7px; border-radius: 7px; border: 1px solid transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; background: transparent; color: rgba(255,255,255,0.4);
+  }
+  .cwing-btn.sel-neet { border-color: var(--saffron); color: var(--saffron); background: rgba(255,107,0,0.1); }
+  .cwing-btn.sel-bams { border-color: #5dd4a4; color: #5dd4a4; background: rgba(26,107,74,0.15); }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+  .msg { display: flex; gap: 10px; animation: fadeUp 0.3s ease; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-avatar {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  }
+  .msg-avatar.ai {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+  }
+  .msg-avatar.user-av { background: rgba(255,255,255,0.1); }
+  .msg-bubble {
+    max-width: 78%; padding: 12px 16px; border-radius: 16px;
+    font-size: 0.9rem; line-height: 1.6;
+  }
+  .msg.ai .msg-bubble {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px 16px 16px 16px;
+  }
+  .msg.user .msg-bubble {
+    background: linear-gradient(135deg, var(--saffron), #e05500);
+    border-radius: 16px 4px 16px 16px;
+  }
+  .msg-bubble strong { font-weight: 700; }
+  .msg-bubble .option-btn {
+    display: block; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    color: white; font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    padding: 7px 12px; border-radius: 8px; margin-top: 7px; cursor: pointer;
+    width: 100%; text-align: left; transition: all 0.2s;
+  }
+  .msg-bubble .option-btn:hover { background: rgba(255,107,0,0.2); border-color: rgba(255,107,0,0.4); }
+  .typing-dot {
+    display: inline-block; width: 7px; height: 7px;
+    background: rgba(255,255,255,0.5); border-radius: 50;
+    animation: blink 1.2s infinite; margin-right: 4px;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  .chat-input-bar {
+    padding: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 10px; background: rgba(0,0,0,0.2);
+  }
+  .chat-input {
+    flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 12px 16px; color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input::placeholder { color: rgba(255,255,255,0.3); }
+  .chat-input:focus { border-color: rgba(255,107,0,0.4); }
+  .send-btn {
+    background: var(--saffron); border: none; border-radius: 10px;
+    width: 46px; height: 46px; cursor: pointer; font-size: 1.1rem;
+    transition: all 0.2s; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .send-btn:hover { background: #e55a00; transform: scale(1.05); }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ─── FOUNDER ─── */
+  .founder-section {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .founder-img-wrap {
+    position: relative;
+  }
+  .founder-img-placeholder {
+    width: 100%; aspect-ratio: 3/4; max-width: 360px;
+    background: linear-gradient(135deg, rgba(255,107,0,0.2), rgba(26,107,74,0.2));
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; border: 1px solid rgba(255,107,0,0.2);
+    position: relative; overflow: hidden;
+  }
+  .founder-img-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,10,20,0.8) 100%);
+  }
+  .founder-tag {
+    position: absolute; bottom: 20px; left: 20px; right: 20px;
+    background: rgba(10,10,20,0.85); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,107,0,0.2);
+    padding: 12px 16px; border-radius: 12px; z-index: 2;
+  }
+  .founder-tag-name { font-weight: 700; font-size: 1rem; }
+  .founder-tag-role { color: var(--saffron); font-size: 0.8rem; margin-top: 2px; }
+  .founder-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-style: italic; color: rgba(255,255,255,0.85);
+    line-height: 1.5; margin-bottom: 24px;
+    border-left: 3px solid var(--saffron); padding-left: 20px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060610;
+    border-top: 1px solid rgba(255,107,0,0.1);
+    padding: 48px 40px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 3px; color: var(--saffron);
+    margin-bottom: 8px;
+  }
+  .footer-sub { color: rgba(255,255,255,0.35); font-size: 0.85rem; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .agent-inner { grid-template-columns: 1fr; }
+    .agent-info { position: static; }
+    .founder-section { grid-template-columns: 1fr; }
+    .founder-img-placeholder { max-width: 260px; margin: 0 auto; }
+    .hero { padding: 100px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RANK <span>CATALYST</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#wings">Subjects</a></li>
+    <li><a href="#agent">AI Tutor</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('agent').scrollIntoView({behavior:'smooth'})">Try AI Tutor Free →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎯 Maharashtra's Biggest Free Mentorship Programme</div>
+    <h1>
+      Crack <span class="accent">NEET</span> &<br>
+      <span class="gold">BAMS</span> with AI
+    </h1>
+    <p class="hero-sub">
+      From basics to rank — your personal AI teacher, free mentorship network, and NEET/BAMS study partner. Founded by Dr. Dipak Patil.
+    </p>
+    <div class="hero-buttons">
+      <a href="#agent" class="btn-primary">Start Learning Free 🚀</a>
+      <a href="#wings" class="btn-outline">Explore Subjects</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">255+</div><div class="stat-label">Students</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free</div></div>
+      <div class="stat"><div class="stat-num">AIIMS</div><div class="stat-label">Top Mentors</div></div>
+      <div class="stat"><div class="stat-num">604</div><div class="stat-label">NEET Rank Achieved</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">Why Rank Catalyst</div>
+  <h2 class="section-title">Everything you need<br>to crack the exam</h2>
+  <p class="section-sub">A free, structured platform combining AI-powered learning with real mentor support.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI Teaching Assistant</div>
+      <div class="feature-desc">Learn any topic from scratch. Ask doubts, practice MCQs, and get step-by-step explanations in simple language.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <div class="feature-title">Concept-First Approach</div>
+      <div class="feature-desc">Build from the basics — NCERT, diagrams, mnemonics, and exam-focused shortcuts for Biology, Chemistry & Physics.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <div class="feature-title">BAMS / Ayurveda Wing</div>
+      <div class="feature-desc">Dravyaguna, Kriya Sharira, Roga Nidana and more — simplified Ayurveda content for BAMS aspirants.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">MCQ Practice Engine</div>
+      <div class="feature-desc">Topic-wise and full-syllabus practice with detailed answer explanations, just like the real NEET exam.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <div class="feature-title">Free Mentorship</div>
+      <div class="feature-desc">Connect with AIIMS toppers and senior mentors. Real guidance from students who've been there.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <div class="feature-title">Study Planning</div>
+      <div class="feature-desc">Get a personalized daily study plan aligned to your exam date and current preparation level.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WINGS / SUBJECTS -->
+<section id="wings" style="text-align:center;">
+  <div class="section-tag">Choose Your Path</div>
+  <h2 class="section-title">NEET & BAMS Wings</h2>
+  <p class="section-sub" style="margin: 0 auto;">Pick your preparation track and explore subject-wise content.</p>
+
+  <div class="wings-toggle">
+    <button class="wing-btn active-neet" id="neetBtn" onclick="showWing('neet')">🏥 NEET UG</button>
+    <button class="wing-btn" id="bamsBtn" onclick="showWing('bams')">🌿 BAMS / Ayurveda</button>
+  </div>
+
+  <div class="wings-content active" id="neetWing">
+    <div class="subjects-grid">
+      <div class="subject-pill"><div class="s-icon">🧬</div><div class="s-name">Biology</div><div class="s-ch">90 chapters</div></div>
+      <div class="subject-pill"><div class="s-icon">⚗️</div><div class="s-name">Chemistry</div><div class="s-ch">30 chapters</div></div>
+      <div class="subject-pill"><div class="s-icon">⚡</div><div class="s-name">Physics</div><div class="s-ch">29 chapters</div></div>
+      <div class="subject-pill"><div class="s-icon">🔬</div><div class="s-name">Zoology</div><div class="s-ch">45 chapters</div></div>
+      <div class="subject-pill"><div class="s-icon">🌱</div><div class="s-name">Botany</div><div class="s-ch">45 chapters</div></div>
+      <div class="subject-pill"><div class="s-icon">📝</div><div class="s-name">Mock Tests</div><div class="s-ch">Full syllabus</div></div>
+    </div>
+  </div>
+
+  <div class="wings-content" id="bamsWing">
+    <div class="subjects-grid">
+      <div class="subject-pill"><div class="s-icon">🌿</div><div class="s-name">Dravyaguna</div><div class="s-ch">Ayurvedic Pharmacology</div></div>
+      <div class="subject-pill"><div class="s-icon">🫀</div><div class="s-name">Kriya Sharira</div><div class="s-ch">Ayurvedic Physiology</div></div>
+      <div class="subject-pill"><div class="s-icon">🦴</div><div class="s-name">Rachana Sharira</div><div class="s-ch">Anatomy</div></div>
+      <div class="subject-pill"><div class="s-icon">🩺</div><div class="s-name">Roga Nidana</div><div class="s-ch">Pathology & Diagnosis</div></div>
+      <div class="subject-pill"><div class="s-icon">💊</div><div class="s-name">Rasa Shastra</div><div class="s-ch">Ayurvedic Chemistry</div></div>
+      <div class="subject-pill"><div class="s-icon">📖</div><div class="s-name">Samhita</div><div class="s-ch">Classical Texts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI AGENT -->
+<div class="agent-section" id="agent">
+  <div class="agent-inner">
+    <div class="agent-info">
+      <div class="section-tag">AI Teaching Agent</div>
+      <h2 class="section-title">Your personal<br>NEET tutor,<br>available 24/7</h2>
+      <p class="section-sub" style="margin-bottom: 24px;">Ask anything — from cell division to thermodynamics to Ayurvedic concepts. Get clear, exam-ready explanations from basics upward.</p>
+      <div class="agent-chips">
+        <span class="chip">📖 Concept explanations</span>
+        <span class="chip">❓ MCQ practice</span>
+        <span class="chip">🧠 Mnemonics</span>
+        <span class="chip green">🌿 BAMS concepts</span>
+        <span class="chip green">📋 Study plans</span>
+        <span class="chip">🔁 Revision tips</span>
+      </div>
+      <p style="font-size: 0.82rem; color: rgba(255,255,255,0.35);">Powered by Claude AI • Free to use</p>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget">
+      <div class="chat-header">
+        <div class="chat-avatar">🎓</div>
+        <div>
+          <div class="chat-agent-name">Catalyst AI</div>
+          <div class="chat-agent-sub">Your NEET & BAMS Teaching Assistant</div>
+        </div>
+        <div class="chat-online"></div>
+      </div>
+
+      <div class="chat-wing-sel">
+        <button class="cwing-btn sel-neet" id="cwNEET" onclick="setChatWing('neet')">🏥 NEET Mode</button>
+        <button class="cwing-btn" id="cwBAMS" onclick="setChatWing('bams')">🌿 BAMS Mode</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-input-bar">
+        <input class="chat-input" id="chatInput" placeholder="Ask anything about NEET or BAMS..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT / FOUNDER -->
+<section id="about">
+  <div class="founder-section">
+    <div class="founder-img-wrap">
+      <div class="founder-img-placeholder">
+        👨‍⚕️
+        <div class="founder-tag">
+          <div class="founder-tag-name">Dr. Dipak Patil</div>
+          <div class="founder-tag-role">Founder, Rank Catalyst</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Our Mission</div>
+      <h2 class="section-title">Built by a student,<br>for every student</h2>
+      <p class="founder-quote">"Every student deserves the same quality of mentorship, regardless of their background."</p>
+      <p class="section-sub" style="margin-bottom: 20px;">
+        Rank Catalyst was founded to break the barrier between quality guidance and affordability.
+        With a 100% free mentorship model, a BAMS Wing for Ayurveda aspirants, and now AI-powered learning — we're here to level the playing field for every NEET aspirant.
+      </p>
+      <p class="section-sub">Follow us on Instagram: <strong style="color: var(--saffron);">@rank.catalyst</strong> • <strong style="color: #5dd4a4;">@rank.catalyst.bams.wing</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RANK CATALYST</div>
+  <p class="footer-sub">Maharashtra's Free Mentorship Programme for NEET & BAMS Aspirants</p>
+  <p class="footer-sub" style="margin-top: 12px; font-size: 0.75rem;">Founded by @diipak_patil • Network of BAMS Students • Ayurveda Made Easy</p>
+</footer>
+
+<script>
+// ─── WING TOGGLE ───
+function showWing(wing) {
+  document.getElementById('neetWing').classList.toggle('active', wing === 'neet');
+  document.getElementById('bamsWing').classList.toggle('active', wing === 'bams');
+  document.getElementById('neetBtn').className = 'wing-btn' + (wing === 'neet' ? ' active-neet' : '');
+  document.getElementById('bamsBtn').className = 'wing-btn' + (wing === 'bams' ? ' active-bams' : '');
+}
+
+// ─── CHAT WING ───
+let chatWing = 'neet';
+function setChatWing(wing) {
+  chatWing = wing;
+  document.getElementById('cwNEET').className = 'cwing-btn' + (wing === 'neet' ? ' sel-neet' : '');
+  document.getElementById('cwBAMS').className = 'cwing-btn' + (wing === 'bams' ? ' sel-bams' : '');
+  if (chatMessages.children.length === 0 || wing !== lastWingUsed) {
+    addWelcomeMsg(wing);
+    lastWingUsed = wing;
+  }
+}
+let lastWingUsed = 'neet';
+
+// ─── CHAT STATE ───
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+let conversationHistory = [];
+
+function addWelcomeMsg(wing) {
+  chatMessages.innerHTML = '';
+  conversationHistory = [];
+  const welcomes = {
+    neet: {
+      text: `👋 Hi! I'm <strong>Catalyst AI</strong>, your personal NEET tutor powered by Rank Catalyst.<br><br>I can help you with Biology, Chemistry & Physics — from complete basics to exam-level practice. What would you like to study?`,
+      options: ['Explain Cell Division basics', 'Give me a Biology MCQ', 'Make a study plan for 3 months', 'Help me revise Organic Chemistry']
+    },
+    bams: {
+      text: `🌿 Welcome to the <strong>BAMS Wing</strong>! I'm your Ayurveda teaching assistant.<br><br>I can explain concepts in Dravyaguna, Kriya Sharira, Roga Nidana and more in simple terms. What shall we study today?`,
+      options: ['Explain Tridosha concept', 'What is Amavata?', 'Latin names of medicinal plants', 'Panchakarma basics']
+    }
+  };
+  const w = welcomes[wing];
+  addMsg('ai', w.text, w.options);
+}
+
+function addMsg(role, text, options = []) {
+  const div = document.createElement('div');
+  div.className = `msg ${role === 'ai' ? 'ai' : 'user'}`;
+
+  const av = document.createElement('div');
+  av.className = `msg-avatar ${role === 'ai' ? 'ai' : 'user-av'}`;
+  av.textContent = role === 'ai' ? '🎓' : '👤';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = text;
+
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => { chatInput.value = opt; sendMessage(); };
+    bubble.appendChild(btn);
+  });
+
+  div.appendChild(av);
+  div.appendChild(bubble);
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function addTyping() {
+  const div = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typing';
+  div.innerHTML = `<div class="msg-avatar ai">🎓</div><div class="msg-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+async function sendMessage() {
+  const text = chatInput.value.trim();
+  if (!text || sendBtn.disabled) return;
+
+  addMsg('user', text);
+  conversationHistory.push({ role: 'user', content: text });
+  chatInput.value = '';
+  sendBtn.disabled = true;
+  addTyping();
+
+  const systemPrompt = chatWing === 'neet'
+    ? `You are Catalyst AI, an expert NEET UG tutor for Indian medical entrance aspirants. You work for Rank Catalyst, a free mentorship programme founded by Dr. Dipak Patil. Your role is to teach students from the very basics upward, making Biology, Chemistry, and Physics easy to understand. Always be encouraging, clear, and exam-focused. Use simple language. Include mnemonics, diagrams in text form, and NEET-relevant tips. When giving MCQs, provide 4 options labeled A-D and explain the correct answer thoroughly. Keep responses concise but complete. End responses with a motivating nudge.`
+    : `You are Catalyst AI, an expert BAMS and Ayurveda tutor for students of the Rank Catalyst BAMS Wing, a network of BAMS students founded by Dr. Dipak Patil. Teach Ayurvedic concepts (Dravyaguna, Kriya Sharira, Rachana Sharira, Roga Nidana, Rasa Shastra, Samhita) in a clear and simple way. Relate concepts to classical texts and modern understanding. Use Devanagari terms where helpful, with English explanation. Be encouraging and exam-focused for BAMS entrance and university exams.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: conversationHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(b => b.text || '').join('') || 'Sorry, I had trouble responding. Please try again!';
+    document.getElementById('typing')?.remove();
+    const formatted = reply.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    addMsg('ai', formatted);
+    conversationHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    document.getElementById('typing')?.remove();
+    addMsg('ai', '⚠️ Connection issue. Please check your internet and try again.');
+  }
+
+  sendBtn.disabled = false;
+  chatInput.focus();
+}
+
+// Init
+addWelcomeMsg('neet');
+</script>
+</body>
+</html>
